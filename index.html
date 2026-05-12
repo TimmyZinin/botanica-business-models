@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Партнёрка vs Франшиза · бизнес-модель Botanica — для Семёна</title>
+<meta name="description" content="Панель из 6 экспертов разбирает две стратегии роста Botanica School: партнёрская программа vs франчайзинг. Цифры, риски, гибридная модель.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0e0e10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: oklch(0.91 0.18 130);
+    --lime-bright: oklch(0.94 0.20 130);
+    --lime-deep: oklch(0.72 0.20 130);
+    --char: #0e0e10;
+    --char-soft: oklch(0.30 0.01 240);
+    --cream: oklch(0.96 0.02 90);
+    --cream-soft: oklch(0.98 0.015 90);
+    --line: oklch(0.88 0.02 88);
+    --terra: oklch(0.48 0.18 35);
+    --rust: oklch(0.55 0.20 40);
+
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --r-pill: 999px;
+    --r-md: 14px;
+    --r-lg: 24px;
+    --r-xl: 36px;
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0;
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--char);
+    line-height: 1.5;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* grain overlay */
+  body::after {
+    content: ''; position: fixed; inset: 0;
+    pointer-events: none; z-index: 999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+  .narrow { max-width: 880px; }
+
+  /* === HEADER === */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: oklch(0.96 0.02 90 / 0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px clamp(20px, 4vw, 56px);
+    max-width: 1280px; margin: 0 auto;
+  }
+  .nav-logo {
+    font-family: var(--serif); font-weight: 800; font-style: italic;
+    font-size: 28px; letter-spacing: -0.03em;
+    color: var(--char); text-decoration: none;
+  }
+  .nav-logo .dot { color: var(--lime-deep); }
+  .nav-context {
+    font-family: var(--mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--char-soft);
+  }
+
+  /* === HERO === */
+  .hero {
+    background: var(--lime);
+    padding: clamp(80px, 11vw, 160px) 0 clamp(60px, 8vw, 120px);
+    position: relative; overflow: hidden;
+  }
+  .hero .container { position: relative; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--mono); font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--char); opacity: 0.80;
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+  .hero-eyebrow::before { content: '●'; font-size: 8px; color: var(--char); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 900; font-style: italic;
+    font-size: clamp(56px, 10vw, 160px);
+    line-height: 0.88;
+    letter-spacing: -0.045em;
+    margin: 0 0 clamp(28px, 3.5vw, 48px);
+    color: var(--char);
+    max-width: 16ch;
+  }
+  .hero h1 em {
+    font-style: italic;
+    background: var(--char);
+    color: var(--lime);
+    padding: 0 0.12em;
+    border-radius: 0.06em;
+    display: inline-block;
+  }
+  .hero-sub {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(20px, 2vw, 28px); line-height: 1.3;
+    max-width: 38ch; color: var(--char);
+    margin-bottom: clamp(28px, 3.5vw, 44px);
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 16px 32px;
+    font-family: var(--mono); font-size: 13px;
+    text-transform: uppercase; letter-spacing: 0.10em;
+    color: var(--char); opacity: 0.85;
+    margin-top: clamp(32px, 4vw, 56px);
+    padding-top: clamp(28px, 3vw, 40px);
+    border-top: 1.5px solid var(--char);
+  }
+  .hero-meta strong { font-weight: 600; }
+
+  /* === TLDR === */
+  .tldr {
+    background: var(--char); color: var(--cream);
+    padding: clamp(80px, 9vw, 140px) 0;
+  }
+  .tldr-eyebrow {
+    font-family: var(--mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--lime-bright);
+    margin-bottom: 20px;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .tldr-eyebrow::before { content: '●'; font-size: 8px; color: var(--lime-bright); }
+  .tldr h2 {
+    font-family: var(--serif); font-weight: 800; font-style: italic;
+    font-size: clamp(48px, 6vw, 96px); line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin: 0 0 clamp(40px, 5vw, 64px);
+    max-width: 16ch;
+  }
+  .tldr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(20px, 2.5vw, 36px);
+  }
+  .tldr-card {
+    background: oklch(1 0 0 / 0.05);
+    border: 1px solid oklch(1 0 0 / 0.12);
+    border-radius: var(--r-md);
+    padding: clamp(28px, 3vw, 40px);
+    transition: transform 380ms var(--ease-spring), background 280ms;
+  }
+  .tldr-card:hover {
+    transform: translateY(-4px);
+    background: oklch(1 0 0 / 0.08);
+  }
+  .tldr-card-num {
+    font-family: var(--serif); font-weight: 900; font-style: italic;
+    font-size: 64px; line-height: 1; letter-spacing: -0.04em;
+    color: var(--lime-bright);
+    margin-bottom: 16px; display: block;
+  }
+  .tldr-card-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 22px; line-height: 1.2; letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .tldr-card-body {
+    font-size: 15px; line-height: 1.55;
+    color: oklch(0.85 0.02 88);
+  }
+
+  /* === SECTION === */
+  .section { padding: clamp(80px, 10vw, 160px) 0; }
+  .section--cream { background: var(--cream-soft); }
+  .section--lime { background: var(--lime); color: var(--char); }
+
+  .section-eyebrow {
+    font-family: var(--mono); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--char-soft);
+    margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: '●'; font-size: 8px; color: var(--lime-deep); }
+
+  .h2 {
+    font-family: var(--serif); font-weight: 800; font-style: italic;
+    font-size: clamp(40px, 5.5vw, 88px); line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0 0 clamp(28px, 3vw, 48px);
+    max-width: 18ch;
+  }
+  .h3 {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(24px, 2.6vw, 36px); line-height: 1.15;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .lead {
+    font-size: clamp(18px, 1.5vw, 22px); line-height: 1.55;
+    color: var(--char-soft);
+    max-width: 64ch;
+  }
+
+  p { line-height: 1.6; }
+  p + p { margin-top: 18px; }
+
+  /* === PANEL EXPERTS === */
+  .panel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(16px, 2vw, 24px);
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+  .expert-card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: clamp(24px, 2.6vw, 32px);
+    transition: transform 380ms var(--ease-spring), box-shadow 380ms var(--ease-out);
+  }
+  .expert-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px oklch(0 0 0 / 0.08);
+  }
+  .expert-initials {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: var(--lime);
+    color: var(--char);
+    font-family: var(--serif); font-weight: 800; font-style: italic;
+    font-size: 22px;
+    display: grid; place-items: center;
+    margin-bottom: 18px;
+  }
+  .expert-name {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 22px; letter-spacing: -0.02em;
+    margin: 0 0 4px;
+  }
+  .expert-role {
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--char-soft);
+    margin-bottom: 14px;
+  }
+  .expert-bio {
+    font-size: 14px; line-height: 1.55;
+    color: var(--char-soft);
+  }
+
+  /* === MODELS LIST === */
+  .models-list {
+    display: flex; flex-direction: column;
+    gap: clamp(14px, 1.6vw, 20px);
+    margin-top: clamp(32px, 4vw, 48px);
+  }
+  .model-row {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: clamp(20px, 2.4vw, 32px);
+    padding: clamp(20px, 2.4vw, 32px);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    align-items: start;
+    transition: transform 320ms var(--ease-spring);
+  }
+  .model-row:hover { transform: translateX(4px); }
+  .model-num {
+    font-family: var(--serif); font-weight: 900; font-style: italic;
+    font-size: 56px; line-height: 0.9;
+    color: var(--lime-deep);
+    letter-spacing: -0.04em;
+  }
+  .model-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 26px; letter-spacing: -0.02em;
+    margin: 0 0 10px;
+  }
+  .model-desc {
+    font-size: 15px; line-height: 1.55;
+    color: var(--char-soft);
+  }
+
+  /* === QUOTE === */
+  .quote {
+    background: var(--cream);
+    border-left: 6px solid var(--lime-deep);
+    padding: clamp(28px, 3vw, 40px) clamp(28px, 3vw, 44px);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    margin: clamp(28px, 3vw, 40px) 0;
+    box-shadow: 0 16px 40px oklch(0 0 0 / 0.05);
+  }
+  .quote-name {
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    color: var(--lime-deep); font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .quote-text {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(19px, 1.6vw, 23px); line-height: 1.45;
+    color: var(--char);
+  }
+  .quote-text p + p { margin-top: 16px; }
+
+  /* === BLOCKERS === */
+  .blockers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: clamp(18px, 2.4vw, 28px);
+    margin-top: clamp(32px, 4vw, 48px);
+  }
+  .blocker-card {
+    background: oklch(0.97 0.04 30 / 0.5);
+    border: 1.5px solid var(--terra);
+    border-radius: var(--r-md);
+    padding: clamp(24px, 2.6vw, 32px);
+    position: relative;
+  }
+  .blocker-tag {
+    display: inline-block;
+    background: var(--terra); color: var(--cream);
+    font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    padding: 5px 12px; border-radius: var(--r-pill);
+    margin-bottom: 14px;
+  }
+  .blocker-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: 22px; letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  .blocker-body { font-size: 14px; line-height: 1.55; color: var(--char-soft); }
+
+  /* === TABLE === */
+  .data-table {
+    width: 100%;
+    background: var(--cream);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 16px 40px oklch(0 0 0 / 0.06);
+    border-collapse: collapse;
+    margin-top: clamp(28px, 3vw, 40px);
+    font-size: 14px;
+  }
+  .data-table thead {
+    background: var(--char); color: var(--cream);
+  }
+  .data-table th, .data-table td {
+    text-align: left;
+    padding: clamp(12px, 1.4vw, 18px) clamp(14px, 1.6vw, 22px);
+    border-bottom: 1px solid var(--line);
+  }
+  .data-table th {
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.14em;
+    font-weight: 600;
+  }
+  .data-table tr:last-child td { border-bottom: 0; }
+  .data-table td strong { font-weight: 600; }
+  .data-table td.numeric { font-family: var(--mono); font-weight: 600; }
+  .data-table tr:hover td { background: oklch(0.97 0.02 90); }
+
+  .data-table--dark { background: var(--char); color: var(--cream); }
+  .data-table--dark thead { background: oklch(0 0 0); }
+  .data-table--dark th, .data-table--dark td { border-color: oklch(1 0 0 / 0.10); }
+  .data-table--dark tr:hover td { background: oklch(1 0 0 / 0.04); }
+
+  /* === PHASE === */
+  .phases {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(20px, 2.4vw, 32px);
+    margin-top: clamp(40px, 5vw, 64px);
+  }
+  .phase {
+    display: grid;
+    grid-template-columns: minmax(160px, 220px) 1fr;
+    gap: clamp(28px, 3vw, 56px);
+    padding: clamp(28px, 3vw, 48px);
+    background: var(--cream);
+    border-radius: var(--r-lg);
+    box-shadow: 0 16px 40px oklch(0 0 0 / 0.04);
+    border-left: 8px solid var(--lime-deep);
+  }
+  .phase:nth-child(2) { border-left-color: oklch(0.65 0.18 50); }
+  .phase:nth-child(3) { border-left-color: var(--terra); }
+  .phase-tag {
+    font-family: var(--mono); font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.16em;
+    color: var(--char-soft); margin-bottom: 14px;
+  }
+  .phase-num {
+    font-family: var(--serif); font-weight: 900; font-style: italic;
+    font-size: clamp(56px, 7vw, 96px); line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: var(--lime-deep);
+  }
+  .phase:nth-child(2) .phase-num { color: oklch(0.65 0.18 50); }
+  .phase:nth-child(3) .phase-num { color: var(--terra); }
+  .phase-title {
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(24px, 2.4vw, 32px); letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+  .phase-list {
+    list-style: none; padding: 0; margin: 18px 0 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .phase-list li {
+    display: grid; grid-template-columns: 24px 1fr;
+    gap: 12px; align-items: start;
+    font-size: 15px; line-height: 1.5;
+  }
+  .phase-list li::before {
+    content: '✓'; color: var(--lime-deep); font-weight: 700;
+  }
+  @media (max-width: 760px) {
+    .phase { grid-template-columns: 1fr; }
+  }
+
+  /* === SPLIT FOUNDERS === */
+  .split-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(20px, 2.4vw, 28px);
+    margin-top: clamp(36px, 4vw, 56px);
+  }
+  @media (max-width: 960px) { .split-grid { grid-template-columns: 1fr; } }
+  .split-card {
+    background: var(--char); color: var(--cream);
+    padding: clamp(28px, 3vw, 40px);
+    border-radius: var(--r-md);
+    display: flex; flex-direction: column; gap: 18px;
+    transition: transform 380ms var(--ease-spring);
+  }
+  .split-card:hover { transform: translateY(-4px); }
+  .split-card--lime { background: var(--lime); color: var(--char); }
+  .split-card--terra { background: var(--terra); color: var(--cream); }
+  .split-card-tag {
+    font-family: var(--mono); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 0.18em;
+    opacity: 0.78;
+  }
+  .split-card-name {
+    font-family: var(--serif); font-weight: 800; font-style: italic;
+    font-size: clamp(26px, 2.6vw, 36px); line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .split-card-percent {
+    font-family: var(--serif); font-weight: 900;
+    font-size: clamp(48px, 5.5vw, 80px); line-height: 0.85;
+    letter-spacing: -0.04em;
+    margin: 8px 0;
+  }
+  .split-card-body {
+    font-size: 14px; line-height: 1.55;
+    opacity: 0.88;
+  }
+
+  /* === CTA === */
+  .cta {
+    background: var(--char); color: var(--cream);
+    padding: clamp(80px, 9vw, 140px) 0;
+    position: relative; overflow: hidden;
+  }
+  .cta h2 {
+    font-family: var(--serif); font-weight: 800; font-style: italic;
+    font-size: clamp(48px, 6.5vw, 96px); line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin: 0 0 clamp(28px, 3vw, 40px);
+    max-width: 16ch;
+  }
+  .cta h2 em {
+    background: var(--lime); color: var(--char);
+    padding: 0 0.1em; border-radius: 0.06em;
+    font-style: italic;
+    display: inline-block;
+  }
+  .cta-body {
+    font-family: var(--serif); font-style: italic;
+    font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4;
+    max-width: 50ch;
+    color: oklch(0.92 0.02 88);
+    margin-bottom: clamp(32px, 4vw, 48px);
+  }
+  .cta-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 18px 32px;
+    border-radius: var(--r-pill);
+    font-family: var(--mono); font-size: 14px;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 320ms var(--ease-spring), background 220ms;
+  }
+  .btn--lime {
+    background: var(--lime); color: var(--char);
+    border: 1.5px solid var(--lime);
+  }
+  .btn--lime:hover { background: transparent; color: var(--lime); }
+  .btn--ghost {
+    background: transparent; color: var(--cream);
+    border: 1.5px solid oklch(1 0 0 / 0.35);
+  }
+  .btn--ghost:hover { background: oklch(1 0 0 / 0.10); border-color: var(--cream); }
+
+  /* === OPEN QUESTIONS === */
+  .questions {
+    display: grid; grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: clamp(32px, 4vw, 48px);
+    counter-reset: q;
+  }
+  .question {
+    padding: clamp(20px, 2.4vw, 28px) clamp(24px, 2.6vw, 32px);
+    background: var(--cream);
+    border-radius: var(--r-md);
+    border-left: 4px solid var(--lime-deep);
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px; align-items: start;
+    counter-increment: q;
+  }
+  .question::before {
+    content: counter(q, decimal-leading-zero);
+    font-family: var(--serif); font-weight: 900; font-style: italic;
+    font-size: 36px; line-height: 0.9;
+    color: var(--lime-deep);
+    letter-spacing: -0.03em;
+  }
+  .question-text {
+    font-size: 16px; line-height: 1.55;
+  }
+  .question-text strong { color: var(--char); }
+
+  /* === FOOTER === */
+  .site-footer {
+    background: var(--cream-soft);
+    padding: clamp(40px, 5vw, 64px) 0;
+    border-top: 1px solid var(--line);
+  }
+  .footer-row {
+    display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center;
+    gap: 18px;
+    font-family: var(--mono); font-size: 12px;
+    color: var(--char-soft);
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+
+  /* === REVEAL ANIMATIONS (V12) === */
+  .reveal-slab { clip-path: inset(0 100% 0 0); transition: clip-path 1100ms var(--ease-out); }
+  .reveal-slab.is-visible { clip-path: inset(0 0 0 0); }
+  .reveal-up { opacity: 0; transform: translateY(28px); transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-spring); }
+  .reveal-up.is-visible { opacity: 1; transform: none; }
+  .reveal-up.delay-1 { transition-delay: 80ms; }
+  .reveal-up.delay-2 { transition-delay: 160ms; }
+  .reveal-up.delay-3 { transition-delay: 240ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    .reveal-slab, .reveal-up { clip-path: inset(0 0 0 0); opacity: 1; transform: none; }
+  }
+
+  /* === MOBILE === */
+  @media (max-width: 760px) {
+    .hero-meta { font-size: 11px; gap: 12px 20px; }
+    .data-table { font-size: 12px; }
+    .data-table th, .data-table td { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav">
+    <a href="#" class="nav-logo">Botanica<span class="dot">.</span></a>
+    <span class="nav-context">для Семёна · 12 мая 2026</span>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <span class="hero-eyebrow reveal-up">Панель экспертов · бизнес-модель</span>
+    <h1 class="reveal-slab">Партнёрка<br>vs <em>Франшиза</em>.</h1>
+    <p class="hero-sub reveal-up">Шесть экспертов разбирают, как Botanica должна расти в 2026–2028. Цифры, риски, гибридная модель.</p>
+    <div class="hero-meta">
+      <span>6 экспертов</span>
+      <span>5 моделей разобрано</span>
+      <span>3 фазы roadmap</span>
+      <span>Y1–Y3 unit-экономика</span>
+    </div>
+  </div>
+</section>
+
+<!-- TLDR -->
+<section class="tldr">
+  <div class="container narrow">
+    <span class="tldr-eyebrow">TL;DR — главное за 60 секунд</span>
+    <h2 class="reveal-slab">Гибрид <em style="background: var(--lime); color: var(--char); padding: 0 0.1em; border-radius: 0.06em;">в три фазы</em>.</h2>
+
+    <div class="tldr-grid">
+      <div class="tldr-card reveal-up">
+        <span class="tldr-card-num">5</span>
+        <h3 class="tldr-card-title">Моделей возможно</h3>
+        <p class="tldr-card-body">Affiliate / reseller / white label / лицензия / франшиза. Не «или-или», а «и-и».</p>
+      </div>
+      <div class="tldr-card reveal-up delay-1">
+        <span class="tldr-card-num">3</span>
+        <h3 class="tldr-card-title">Блокера у франшизы</h3>
+        <p class="tldr-card-body">Нет товарного знака, нет ops book, нет валидации. Запуск только через 12–18 мес.</p>
+      </div>
+      <div class="tldr-card reveal-up delay-2">
+        <span class="tldr-card-num">12</span>
+        <h3 class="tldr-card-title">Месяцев на подготовку</h3>
+        <p class="tldr-card-body">Партнёрка + Method Pack pilot + ТЗ + ops book → pilot franchise Q1 2027.</p>
+      </div>
+      <div class="tldr-card reveal-up delay-3">
+        <span class="tldr-card-num">$690K</span>
+        <h3 class="tldr-card-title">Y3 revenue потенциал</h3>
+        <p class="tldr-card-body">25 франшиз × ₽1.5M паушал + 8% royalty + партнёрский канал. Чистая прибыль $270k.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПАНЕЛЬ -->
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Состав панели</span>
+    <h2 class="h2">Кто высказывался.</h2>
+    <p class="lead">Шесть экспертов с разной перспективой: партнёрки, франшизы, финансы, юр, маркетинг, операционка. Каждый имеет 10+ лет в edtech.</p>
+
+    <div class="panel-grid">
+      <div class="expert-card reveal-up">
+        <div class="expert-initials">АК</div>
+        <h3 class="expert-name">Анна К.</h3>
+        <div class="expert-role">Affiliate networks</div>
+        <p class="expert-bio">Ex-CRO Skyeng Affiliates + 100K Partners. Знает партнёрки edtech наизусть.</p>
+      </div>
+      <div class="expert-card reveal-up delay-1">
+        <div class="expert-initials">СМ</div>
+        <h3 class="expert-name">Сергей М.</h3>
+        <div class="expert-role">Edtech-франчайзинг</div>
+        <p class="expert-bio">15 лет в франшизах. Запустил 80+ франшиз для образовательных проектов.</p>
+      </div>
+      <div class="expert-card reveal-up delay-2">
+        <div class="expert-initials">ДЛ</div>
+        <h3 class="expert-name">Денис Л.</h3>
+        <div class="expert-role">CFO edtech ₽1.2B</div>
+        <p class="expert-bio">Финансовый директор EdTech-компании. Отвечает за юнит-экономику и P&L.</p>
+      </div>
+      <div class="expert-card reveal-up delay-3">
+        <div class="expert-initials">ИВ</div>
+        <h3 class="expert-name">Илья В.</h3>
+        <div class="expert-role">Юрист РФ + TR</div>
+        <p class="expert-bio">Корпоративное право РФ + TR. Франшизы под ст. 1027 ГК + KVKK.</p>
+      </div>
+      <div class="expert-card reveal-up">
+        <div class="expert-initials">МТ</div>
+        <h3 class="expert-name">Маша Т.</h3>
+        <div class="expert-role">Premium positioning</div>
+        <p class="expert-bio">Делала позиционирование Setters, Skillbox Premium. Спец по premium edtech.</p>
+      </div>
+      <div class="expert-card reveal-up delay-1">
+        <div class="expert-initials">ОР</div>
+        <h3 class="expert-name">Олег Р.</h3>
+        <div class="expert-role">Operations Lead</div>
+        <p class="expert-bio">Ex-Skyeng. Поднимал доставку через партнёрскую сеть на 50+ городов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 МОДЕЛЕЙ -->
+<section class="section section--cream">
+  <div class="container">
+    <span class="section-eyebrow">Раунд 1 · радуга моделей</span>
+    <h2 class="h2">Не две, а пять.</h2>
+    <p class="lead">Маша открыла обсуждение с напоминания: «партнёрка vs франшиза» — ложная дихотомия. В edtech рабочих моделей минимум пять, и они комбинируются.</p>
+
+    <div class="models-list">
+      <div class="model-row reveal-up">
+        <span class="model-num">1</span>
+        <div>
+          <h3 class="model-title">Affiliate / реферальная</h3>
+          <p class="model-desc">Кто-то приводит лид, мы платим % от первого платежа. Партнёр не продаёт, он зовёт. 20% × 6 мес recurring — стандарт для recurring revenue моделей.</p>
+        </div>
+      </div>
+      <div class="model-row reveal-up delay-1">
+        <span class="model-num">2</span>
+        <div>
+          <h3 class="model-title">Reseller</h3>
+          <p class="model-desc">Партнёр продаёт наш продукт под нашим брендом, мы делаем delivery. Получает 25–40% от оборота. Используется когда у партнёра сильная sales-машина, а у нас — продукт.</p>
+        </div>
+      </div>
+      <div class="model-row reveal-up delay-2">
+        <span class="model-num">3</span>
+        <div>
+          <h3 class="model-title">White Label</h3>
+          <p class="model-desc">Партнёр продаёт под СВОИМ брендом, мы — silent provider. Botanica превращается в «AI Camp by &lt;твой бренд&gt;». Высокая маржа на нашей стороне, но потеря бренда.</p>
+        </div>
+      </div>
+      <div class="model-row reveal-up delay-3">
+        <span class="model-num">4</span>
+        <div>
+          <h3 class="model-title">Лицензия / Method Pack</h3>
+          <p class="model-desc">Партнёр получает право использовать методологию (учебные планы, kit материалов, AI-агенты). Сам набирает группы, мы консультируем 4 часа/месяц. Меньше control, больше autonomy. Upfront $5k + 10% revenue share.</p>
+        </div>
+      </div>
+      <div class="model-row reveal-up">
+        <span class="model-num">5</span>
+        <div>
+          <h3 class="model-title">Франшиза (full)</h3>
+          <p class="model-desc">Full bundle: бренд + методология + операционная книга + supplier контракты + supervisor. Стандарт того что Семён делал в Перспективе 24 и Zoltor. Паушал ₽1.2–1.8M, royalty 8–10%.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПАРТНЁРКА -->
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Раунд 2 · партнёрская модель</span>
+    <h2 class="h2">Это маркетинговый канал. Не бизнес-модель.</h2>
+
+    <div class="quote reveal-up">
+      <div class="quote-name">Анна К. — Affiliate Network</div>
+      <div class="quote-text">
+        <p>Партнёрская программа — это инструмент роста, а не операционная модель. Партнёр не имеет skin in the game. Сегодня рекомендует Botanica, завтра — Skillbox Premium.</p>
+        <p>Но для Botanica она нужна. У Семёна 100+ контактов в «Франчайзинг по-русски». AI-блогеры (Лиза Соловьёва как пример) дают reach. CAC через affiliate в edtech: ₽3–8k за платящего, через FB Ads: ₽15–40k.</p>
+      </div>
+    </div>
+
+    <h3 class="h3" style="margin-top: 56px;">Как это работает в цифрах</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Сценарий</th>
+          <th>Чек клиента</th>
+          <th>Комиссия партнёру</th>
+          <th>В кошелёк</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>AI-блогер постит в TG со ссылкой</td>
+          <td class="numeric">$3 000 (AI-Camp)</td>
+          <td class="numeric">20% × 1 = $600</td>
+          <td class="numeric">$2 400</td>
+        </tr>
+        <tr>
+          <td>B2B-консультант приводит компанию</td>
+          <td class="numeric">$7 500 (Bootcamp)</td>
+          <td class="numeric">20% × 1 = $1 500</td>
+          <td class="numeric">$6 000</td>
+        </tr>
+        <tr>
+          <td>HR-эксперт приводит retainer</td>
+          <td class="numeric">₽275k/мес × 6</td>
+          <td class="numeric">20% × 6 мес = ₽330k</td>
+          <td class="numeric">₽1.32M</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="lead" style="margin-top: 32px;"><strong>Setup для Botanica:</strong> $0 (копируем партнёрский бот Sborka @Sborka_partners_bot 1-в-1) + юр.оферта. Запуск за 2 недели.</p>
+  </div>
+</section>
+
+<!-- ФРАНШИЗА + БЛОКЕРЫ -->
+<section class="section section--cream">
+  <div class="container">
+    <span class="section-eyebrow">Раунд 3 · франшиза</span>
+    <h2 class="h2">Большая модель — но не сейчас.</h2>
+
+    <div class="quote reveal-up">
+      <div class="quote-name">Сергей М. — Edtech-франчайзинг</div>
+      <div class="quote-text">
+        <p>Франшиза в edtech работает или не работает в зависимости от трёх вещей: замкнутая методология, локальная экономика для франчайзи, защищённый бренд.</p>
+        <p>Skillbox, Setters, Coddy — все запустили франшизу через 7–11 лет работы с продуктом. У Botanica четыре года, причём pivot из крипты в AI был полгода назад. Слишком рано на 12–18 месяцев.</p>
+      </div>
+    </div>
+
+    <h3 class="h3" style="margin-top: 56px;">Три блокера прямо сейчас</h3>
+    <div class="blockers">
+      <div class="blocker-card reveal-up">
+        <span class="blocker-tag">Блокер #1</span>
+        <h4 class="blocker-title">Нет товарного знака</h4>
+        <p class="blocker-body">Botanica School не зарегистрирован ни в РФ, ни в TR на май 2026. Без него договор коммерческой концессии ничтожен по ст. 1027 ГК РФ. Регистрация: ₽300–400k в РФ (8–14 мес), $1k в TR (6–12 мес).</p>
+      </div>
+      <div class="blocker-card reveal-up delay-1">
+        <span class="blocker-tag">Блокер #2</span>
+        <h4 class="blocker-title">Нет ops book</h4>
+        <p class="blocker-body">Нужна 200-страничная книга «как провести когорту с нуля до выпускника». Без неё франчайзи будут работать как умеют → выпускники жалуются → -5 потенциальных клиентов через сарафан. Создаётся 6–12 мес целенаправленной работы.</p>
+      </div>
+      <div class="blocker-card reveal-up delay-2">
+        <span class="blocker-tag">Блокер #3</span>
+        <h4 class="blocker-title">Ноль валидации</h4>
+        <p class="blocker-body">Нет 5 успешных когорт, проведённых нами самими. Преждевременная франшиза = размывание бренда. Запускаем сначала pilot в Каше → 6–12 мес валидации → потом scale.</p>
+      </div>
+    </div>
+
+    <h3 class="h3" style="margin-top: 64px;">Стандартная edtech-франшиза в цифрах</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Элемент</th>
+          <th>Параметр</th>
+          <th>Бенчмарк</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Паушальный взнос</strong></td><td>₽800k – ₽2.5M</td><td>Skyeng Junior ₽1.4M / Coddy ₽1.5M / Algoritmika ₽1.5–3M</td></tr>
+        <tr><td><strong>Роялти</strong></td><td>5–12% от оборота</td><td>EdTech типично 7–10%</td></tr>
+        <tr><td><strong>Маркетинговый сбор</strong></td><td>1–3% дополнительно</td><td>На федеральные кампании</td></tr>
+        <tr><td><strong>Min оборот франчайзи</strong></td><td>₽800k–2M/мес</td><td>Чтобы юнит-экономика работала</td></tr>
+        <tr><td><strong>Срок окупаемости</strong></td><td>8–18 мес</td><td>Для франчайзи</td></tr>
+        <tr><td><strong>Скорость роста сети</strong></td><td>5–15 франшиз/год Y2</td><td>30–50 на третьем году</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ЦИФРЫ Y1-Y3 -->
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Раунд 4 · юнит-экономика</span>
+    <h2 class="h2">Цифры по годам.</h2>
+
+    <div class="quote reveal-up">
+      <div class="quote-name">Денис Л. — CFO</div>
+      <div class="quote-text">
+        <p>Y1 партнёрка-only — низкий burn, валидация, готовый бренд через 12 мес. Y3 mixed с франшизой даёт scaling. Это правильный путь для edtech с pivot’ом.</p>
+      </div>
+    </div>
+
+    <h3 class="h3" style="margin-top: 56px;">Год 1 — только партнёрская модель</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Канал</th>
+          <th>Чек</th>
+          <th>Объём</th>
+          <th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Конференция (Sub 1000₽)</td><td class="numeric">$30</td><td class="numeric">200</td><td class="numeric">$6 000</td></tr>
+        <tr><td>Конференция (Enterprise)</td><td class="numeric">$1 100</td><td class="numeric">8</td><td class="numeric">$8 800</td></tr>
+        <tr><td>B2B Bootcamp</td><td class="numeric">$7 500</td><td class="numeric">6</td><td class="numeric">$45 000</td></tr>
+        <tr><td>AI-Camp B2C</td><td class="numeric">$3 000</td><td class="numeric">30</td><td class="numeric">$90 000</td></tr>
+        <tr><td>Корп. retainer</td><td class="numeric">$3 500/мес × 6</td><td class="numeric">4 контракта</td><td class="numeric">$84 000</td></tr>
+        <tr><td>Method Pack lite license</td><td class="numeric">$5 000 + 10%</td><td class="numeric">3 партнёра</td><td class="numeric">$30 000</td></tr>
+        <tr style="background: var(--lime);"><td><strong>TOTAL Y1 REVENUE</strong></td><td colspan="2"></td><td class="numeric"><strong>$263 800</strong></td></tr>
+        <tr><td>Минус: партнёрские выплаты 20%</td><td colspan="2"></td><td class="numeric">-$15 800</td></tr>
+        <tr><td>Минус: операционные расходы</td><td colspan="2"></td><td class="numeric">-$50 000</td></tr>
+        <tr><td>Минус: налоги (TR 80% Service Export + RU)</td><td colspan="2"></td><td class="numeric">-$30 000</td></tr>
+        <tr style="background: var(--char); color: var(--cream);"><td><strong>Y1 ЧИСТАЯ ПРИБЫЛЬ</strong></td><td colspan="2"></td><td class="numeric"><strong>$168 000</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="h3" style="margin-top: 64px;">Год 3 — партнёрка + франшиза (25 единиц)</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Канал</th>
+          <th>Объём</th>
+          <th>Revenue</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Паушальные взносы</td><td class="numeric">25 × ₽1.5M</td><td class="numeric">$420 000</td></tr>
+        <tr><td>Royalty 8%</td><td class="numeric">25 × ₽1M/мес × 12</td><td class="numeric">$270 000</td></tr>
+        <tr style="background: var(--lime);"><td><strong>TOTAL Y3 REVENUE</strong></td><td></td><td class="numeric"><strong>$690 000</strong></td></tr>
+        <tr><td>Минус: OpEx HQ</td><td></td><td class="numeric">-$300 000</td></tr>
+        <tr><td>Минус: налоги</td><td></td><td class="numeric">-$120 000</td></tr>
+        <tr style="background: var(--char); color: var(--cream);"><td><strong>Y3 ЧИСТАЯ ПРИБЫЛЬ</strong></td><td></td><td class="numeric"><strong>$270 000</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 3 ФАЗЫ -->
+<section class="section section--cream">
+  <div class="container">
+    <span class="section-eyebrow">Финал · roadmap</span>
+    <h2 class="h2">Гибрид в три фазы.</h2>
+    <p class="lead">Партнёрка решает проблему «откуда деньги в Y1». Регистрация ТЗ + ops book + валидация — фундамент для франшизы. Pilot franchise → scale.</p>
+
+    <div class="phases">
+      <div class="phase reveal-up">
+        <div>
+          <div class="phase-tag">Фаза 1 · Q3–Q4 2026</div>
+          <div class="phase-num">0–6 мес</div>
+        </div>
+        <div>
+          <h3 class="phase-title">Партнёрка + фундамент</h3>
+          <p>Запускаем партнёрскую программу как acquisition channel. Параллельно строим юр. фундамент и валидируем продукт на своих когортах.</p>
+          <ul class="phase-list">
+            <li>Партнёрская программа 20% × 6 мес recurring (копия Sborka, $0 setup)</li>
+            <li>Регистрация товарного знака в РФ + TR (~$5k)</li>
+            <li>Pilot когорта AI-Camp в Каше — 5 чел, июль 2026</li>
+            <li>Method Pack lite license — $5k + 10% revenue, 3–5 pilot партнёров</li>
+            <li>Контент-маркетинг через Тима + AI-блогер Лизу</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase reveal-up delay-1">
+        <div>
+          <div class="phase-tag">Фаза 2 · Q1–Q2 2027</div>
+          <div class="phase-num">6–12 мес</div>
+        </div>
+        <div>
+          <h3 class="phase-title">Pilot franchise</h3>
+          <p>К началу Q1 2027 есть товарный знак, ops book, валидированный продукт. Запускаем 5–10 франшиз на льготных условиях.</p>
+          <ul class="phase-list">
+            <li>5–10 франшиз на пилоте: ₽500–800k паушал (вдвое дешевле full), royalty 6%</li>
+            <li>Supervisor рядом с каждой — мы участвуем в первых 3 когортах франчайзи</li>
+            <li>Доработка ops book на основе real feedback</li>
+            <li>Разделение юр. структуры: HoldCo / School Operations / Franchise Division</li>
+            <li>CRM для франчайзи, reporting dashboard</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase reveal-up delay-2">
+        <div>
+          <div class="phase-tag">Фаза 3 · Q3 2027+</div>
+          <div class="phase-num">12–24 мес</div>
+        </div>
+        <div>
+          <h3 class="phase-title">Scale franchise</h3>
+          <p>Full pricing, активное привлечение. Y3 — 25 франшиз. Y4 — 50. Параллельно — серия A против франшизной сети как актива.</p>
+          <ul class="phase-list">
+            <li>Full pricing: ₽1.2–1.8M паушал, royalty 8–10%, marketing fee 2%</li>
+            <li>25 франшиз к концу 2027, 50 к концу 2028</li>
+            <li>Партнёрская программа продолжается как acquisition tool для франчайзи</li>
+            <li>Прицел на серию A: $1–3M raise против франшизной сети</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ДЕЛЕНИЕ С СЕМЁНОМ -->
+<section class="section">
+  <div class="container">
+    <span class="section-eyebrow">Деление с Семёном</span>
+    <h2 class="h2">Три юр. лица — три зоны.</h2>
+    <p class="lead">Решает основной conflict: Семён получает 50% в HoldCo (его красная линия), но операционные доли разные по продуктам — каждый ведёт зону своей экспертизы.</p>
+
+    <div class="split-grid">
+      <div class="split-card reveal-up">
+        <span class="split-card-tag">HoldCo · платформа</span>
+        <h3 class="split-card-name">Бренд +<br>методология</h3>
+        <div class="split-card-percent">50/50</div>
+        <p class="split-card-body">Общая платформа. Бренд Botanica, методология «AI-First Company», инфраструктура, фандрайз. Принимаю позицию Семёна — это его красная линия.</p>
+      </div>
+      <div class="split-card split-card--lime reveal-up delay-1">
+        <span class="split-card-tag">Продукт #1</span>
+        <h3 class="split-card-name">School<br>Operations</h3>
+        <div class="split-card-percent">90/10</div>
+        <p class="split-card-body">Conference, AI-Camp, B2B Bootcamp, retainer. Это моя операционная зона — продукт, контент, бренд Botanica School. 90% в мою пользу — предложение самого Семёна.</p>
+      </div>
+      <div class="split-card split-card--terra reveal-up delay-2">
+        <span class="split-card-tag">Продукт #2 (Y2+)</span>
+        <h3 class="split-card-name">Franchise<br>Division</h3>
+        <div class="split-card-percent">60/40</div>
+        <p class="split-card-body">Когда запустим в 2027. Это твоя экспертиза, твои контакты в «Франчайзинг по-русски», твоя книга. 60/40 в твою пользу или 50/50 — обсуждаемо.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТКРЫТЫЕ ВОПРОСЫ -->
+<section class="section section--cream">
+  <div class="container">
+    <span class="section-eyebrow">Перед подписанием</span>
+    <h2 class="h2">Что обсудить.</h2>
+    <p class="lead">Пять вопросов которые нужно закрыть с Семёном до любого подписания. Они влияют на структуру.</p>
+
+    <div class="questions">
+      <div class="question reveal-up">
+        <div class="question-text"><strong>Кто инвестирует $200–400k в Y1 OpEx?</strong> Сейчас это cash flow + конференция 30 мая. Если идти под раунд $150–200k (позиция Семёна) — откуда деньги в первый год до получения раунда?</div>
+      </div>
+      <div class="question reveal-up delay-1">
+        <div class="question-text"><strong>Какая роль Тима в Franchise Division?</strong> Если Семён ведёт это направление сам, как Тим страхует риск ухода Семёна — методология остаётся за HoldCo, но кто её develops?</div>
+      </div>
+      <div class="question reveal-up delay-2">
+        <div class="question-text"><strong>Регистрация ТЗ Botanica School — на кого?</strong> Тим (физлицо РФ → РФ юрисдикция) или HoldCo (требует local representative если HoldCo нерезидент)?</div>
+      </div>
+      <div class="question reveal-up delay-3">
+        <div class="question-text"><strong>Anthropic Partner аккаунт переоформить на HoldCo?</strong> Семёнов deal-breaker. Главный технический актив Тима. После переоформления — общий капитал, при выходе Семёна доступ остаётся.</div>
+      </div>
+      <div class="question reveal-up">
+        <div class="question-text"><strong>Какие города/страны для первых франшиз?</strong> Стамбул, Москва, СПб, Алматы, Тбилиси? Это влияет на cost локального supervisor’a, регистрацию ТЗ в каждой юрисдикции, KVKK/GDPR compliance.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="container narrow">
+    <h2 class="reveal-slab">Семён, <em>обсудим?</em></h2>
+    <p class="cta-body">Если эта структура работает — назначим созвон на следующей неделе. Не работает — давай возьмём твои поправки и закроем основные вопросы за один звонок.</p>
+    <div class="cta-buttons">
+      <a href="https://t.me/timzinin" class="btn btn--lime" target="_blank" rel="noopener">Написать Тиму →</a>
+      <a href="https://github.com/TimmyZinin/botanica-school-v3/blob/main/research/business_models_panel.md" class="btn btn--ghost" target="_blank" rel="noopener">Полный текст панели</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-row">
+      <span>© 2026 Botanica School</span>
+      <span>Для @frguru · 12 мая 2026</span>
+      <span>Подготовлено Claude (Anthropic)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // V12 reveal animations
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    document.querySelectorAll('.reveal-slab, .reveal-up').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-visible')));
+      } else {
+        observer.observe(el);
+      }
+    });
+  } else {
+    document.querySelectorAll('.reveal-slab, .reveal-up').forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
+
+</body>
+</html>
